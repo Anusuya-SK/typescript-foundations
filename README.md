@@ -35,6 +35,9 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - **Function types**: `(a: number, b: number): number`, types after each parameter and after `)` for the return.
 - **Optional vs default**: `title?: string` may be skipped (value is `string | undefined`), `greeting = "Hello"` falls back to a default. Rule: optional parameters must come after required ones
 - **`void`**: the function returns nothing.
+- **Object types**: An object type describes the shape of an object: which properties it has and the type of each. Pattern: { property: type; property: type }.
+- **`readonly`**: applies only to the property it precedes, blocks reassignment (compile-time only, and shallow for nested objects).
+- **Nested call**: the output of one function used as the input of another.
 
 ## Run a file
 

@@ -46,3 +46,12 @@ console.log(welcome("Anu", "Hi")); // Hi, Anu
 // ============================================================
 const logMessage = (msg: string): void => console.log(msg);
 logMessage("done");
+
+// ============================================================
+// 7. Break it on purpose (note the error message beside each)
+// ============================================================
+// add("2", 3);                           // error:
+// add(2);                                // error:
+// add(2, 3, 4);                          // error:
+// const bad = (a: number): string => a;  // error:
+// welcome();                             // error:
