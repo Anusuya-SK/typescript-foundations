@@ -38,6 +38,8 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - **Object types**: An object type describes the shape of an object: which properties it has and the type of each. Pattern: { property: type; property: type }.
 - **`readonly`**: applies only to the property it precedes, blocks reassignment (compile-time only, and shallow for nested objects).
 - **Nested call**: the output of one function used as the input of another.
+- **`type` vs `interface`**: both name an object shape. `interface` uses `extends` and merges when declared twice, `type` uses `&` and can also name unions like `string | number`.
+- **`extends` vs `&` with a conflicting property**: `interface Car extends Vehicle { price: string }` errors at the declaration. `type Car = Vehicle & { price: string }` gives no error, and `price` becomes `never`, so no value can be created. Use `extends` for object shapes to catch this early.
 
 ## Run a file
 
