@@ -41,6 +41,12 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - **`type` vs `interface`**: both name an object shape. `interface` uses `extends` and merges when declared twice, `type` uses `&` and can also name unions like `string | number`.
 - **`extends` vs `&` with a conflicting property**: `interface Car extends Vehicle { price: string }` errors at the declaration. `type Car = Vehicle & { price: string }` gives no error, and `price` becomes `never`, so no value can be created. Use `extends` for object shapes to catch this early.
 
+### Part 3: Unions and Narrowing
+
+- **Union**: `string | number` means the value can be either. Narrow it before using type-specific methods.
+- **Literal types**: an exact value as a type, `"up" | "down"`. Combine them for a fixed set of options.
+- **`const` vs `let` inference**: `const x = "hi"` is the literal `"hi"`, `let x = "hi"` widens to `string`.
+
 ## Run a file
 
 ```bash
