@@ -8,10 +8,12 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - `tsconfig.json` with strict mode
 - `.gitignore` and GitHub repo setup
 - Basics: `tsc` and strict mode, primitive types, arrays, tuples, `any` vs `unknown`
+- Functions and Objects: typed parameters, optional and default params, object types, `type` vs `interface`
+- Unions and Narrowing: union and literal types, narrowing, enum vs union
 
 ## Currently learning
 
-- Functions and Objects: typed parameters, optional and default params, object types, `type` vs `interface`
+- Generics: generic functions, generic interfaces, constraints
 
 ## Key points (quick revision)
 
