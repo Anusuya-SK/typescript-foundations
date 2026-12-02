@@ -46,6 +46,10 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - **Union**: `string | number` means the value can be either. Narrow it before using type-specific methods.
 - **Literal types**: an exact value as a type, `"up" | "down"`. Combine them for a fixed set of options.
 - **`const` vs `let` inference**: `const x = "hi"` is the literal `"hi"`, `let x = "hi"` widens to `string`.
+- **Narrowing tools**: `typeof` (primitives), `===` (literals, null), `in` (object shapes), `instanceof` (classes), `Array.isArray`, and a shared `kind` property for discriminated unions. Narrowing only lasts inside the block.
+- **`instanceof`**: checks whether a value was created by a class (`d instanceof Date`). Narrows in TypeScript, works only with classes (not primitives, `type` or `interface`).
+- **`enum` vs union**: an `enum` creates a real runtime object, a union of literals (`"a" | "b"`) is compile-time only and accepts plain strings. Prefer unions.
+- **`as const`**: keeps exact literal values (read-only). With `(typeof ARR)[number]` it turns an array into a union type. [number] means "the type of any item at a numeric index".
 
 ## Run a file
 
