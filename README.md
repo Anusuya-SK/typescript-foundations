@@ -18,6 +18,7 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 ## Key points (quick revision)
 
 - **`export {};`**: makes a file a module so its top-level names don't clash with other files.
+- **Type parameter names** (`T`, `U`, `A`, `B`, `K`, `V`): just names for type placeholders. By convention `T` is the main type, `U` the next, `K` and `V` key and value. Any name works.
 
 ### Part 1: Basics
 
@@ -52,6 +53,20 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - **`instanceof`**: checks whether a value was created by a class (`d instanceof Date`). Narrows in TypeScript, works only with classes (not primitives, `type` or `interface`).
 - **`enum` vs union**: an `enum` creates a real runtime object, a union of literals (`"a" | "b"`) is compile-time only and accepts plain strings. Prefer unions.
 - **`as const`**: keeps exact literal values (read-only). With `(typeof ARR)[number]` it turns an array into a union type. [number] means "the type of any item at a numeric index".
+
+### Part 4: Generics
+
+### Part 4: Generics
+
+- Why it matters: generics power hooks (`useState<T>`) and API code (`Promise<T>`, `ApiResponse<T>`).
+- **Generic function**: `<T>` is a type placeholder filled in from the arguments, so one function works for any type and keeps the type (unlike `any`). Example: `const first = <T>(arr: T[]): T | undefined => arr[0];`
+- **Type argument**: TypeScript infers `T` from the arguments (`first([10, 20])`), or you set it explicitly (`first<number>([10, 20])`).
+- **Callback parameter type**: `fn: (item: T) => U` means `fn` is a function that takes a `T` and returns a `U`. The name `item` is only a label (`x` or `value` work the same), and `T` lets TypeScript infer the callback's argument type.
+- **Multiple type parameters**: `<A, B>`, e.g. `mapArray<T, U>` where `T` is the input item type and `U` is what the callback returns.
+- **Generic interface/type**: `interface Box<T> { value: T }` is a reusable shape with a type placeholder, used as `Box<number>`. A type argument is required unless there is a default.
+- **`ApiResponse<T>`**: a common pattern, `{ data: T; status: number }`, used as `ApiResponse<User>` or `ApiResponse<User[]>`.
+- **Default type parameter**: `interface Result<T = string>` lets `Result` mean `Result<string>`.
+- **Choosing the type argument**: `makeStack<number>()` only accepts numbers. Use `makeStack<string>()` for strings, or `makeStack<string | number>()` for both, then narrow values you read back.
 
 ## Run a file
 
