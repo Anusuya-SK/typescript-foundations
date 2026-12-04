@@ -10,10 +10,11 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - Basics: `tsc` and strict mode, primitive types, arrays, tuples, `any` vs `unknown`
 - Functions and Objects: typed parameters, optional and default params, object types, `type` vs `interface`
 - Unions and Narrowing: union and literal types, narrowing, enum vs union
+- Generics: generic functions, generic interfaces, constraints
 
 ## Currently learning
 
-- Generics: generic functions, generic interfaces, constraints
+- Utility Types: `Partial`, `Pick`, `Omit`, `Record`, `ReturnType`, `keyof`, `typeof`
 
 ## Key points (quick revision)
 
@@ -67,6 +68,9 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - **`ApiResponse<T>`**: a common pattern, `{ data: T; status: number }`, used as `ApiResponse<User>` or `ApiResponse<User[]>`.
 - **Default type parameter**: `interface Result<T = string>` lets `Result` mean `Result<string>`.
 - **Choosing the type argument**: `makeStack<number>()` only accepts numbers. Use `makeStack<string>()` for strings, or `makeStack<string | number>()` for both, then narrow values you read back.
+- **Constraint**: `<T extends { length: number }>` limits what `T` may be. `extends` here means "has at least these properties", not class inheritance.
+- **Return `T`, not the constraint**: `<T extends { id: number }>(items: T[]): T` keeps the full type, so extra properties like `name` stay available.
+- **`K extends keyof T`**: a key must exist on the object, e.g. `getProp(obj, "name")`
 
 ## Run a file
 
