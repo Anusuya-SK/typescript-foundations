@@ -7,14 +7,15 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - Project setup with TypeScript, `tsx` and `@types/node`
 - `tsconfig.json` with strict mode
 - `.gitignore` and GitHub repo setup
-- Basics: `tsc` and strict mode, primitive types, arrays, tuples, `any` vs `unknown`
-- Functions and Objects: typed parameters, optional and default params, object types, `type` vs `interface`
-- Unions and Narrowing: union and literal types, narrowing, enum vs union
-- Generics: generic functions, generic interfaces, constraints
+- Part 1 (Basics): `tsc` and strict mode, primitive types, arrays, tuples, `any` vs `unknown`
+- Part 2 (Functions and Objects): typed parameters, optional and default params, object types, `type` vs `interface`
+- Part 3 (Unions and Narrowing): union and literal types, narrowing, `enum` vs union
+- Part 4 (Generics): generic functions, generic interfaces, constraints
+- Part 5 (Utility Types): `Partial`, `Pick`, `Omit`, `Record`, `ReturnType`, `keyof`, `typeof`
 
 ## Currently learning
 
-- Utility Types: `Partial`, `Pick`, `Omit`, `Record`, `ReturnType`, `keyof`, `typeof`
+- Part 6 (Async and Assertions): `Promise<T>`, typed `fetch`, type assertions, optional chaining
 
 ## Key points (quick revision)
 
@@ -57,8 +58,6 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 
 ### Part 4: Generics
 
-### Part 4: Generics
-
 - Why it matters: generics power hooks (`useState<T>`) and API code (`Promise<T>`, `ApiResponse<T>`).
 - **Generic function**: `<T>` is a type placeholder filled in from the arguments, so one function works for any type and keeps the type (unlike `any`). Example: `const first = <T>(arr: T[]): T | undefined => arr[0];`
 - **Type argument**: TypeScript infers `T` from the arguments (`first([10, 20])`), or you set it explicitly (`first<number>([10, 20])`).
@@ -71,6 +70,17 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - **Constraint**: `<T extends { length: number }>` limits what `T` may be. `extends` here means "has at least these properties", not class inheritance.
 - **Return `T`, not the constraint**: `<T extends { id: number }>(items: T[]): T` keeps the full type, so extra properties like `name` stay available.
 - **`K extends keyof T`**: a key must exist on the object, e.g. `getProp(obj, "name")`
+
+### Part 5: Utility Types
+
+- **Utility types**: built-in generics that transform a type (compile-time only).
+- `Partial<T>` makes all properties optional, `Pick<T, K>` keeps some, `Omit<T, K>` removes some.
+- **`Record<K, V>`**: an object with keys `K` and values `V`. `Record<Role, boolean>` requires every `Role` key, `Record<string, number>` accepts any keys.
+- **`ReturnType<typeof fn>`**: the type a function returns.
+- **`Readonly<T>` / `Required<T>`**: all properties read-only / all required.
+- **`keyof`**: the keys of a type as a union, `keyof User` is `"id" | "name" | "email"`. `T[K]` is the type of one property.
+- **`typeof` (type position)**: the type of an existing variable, `type Config = typeof config`. `keyof typeof obj` gives an object variable's keys
+- **Two `typeof`s**: `typeof config` at runtime gives a string like `"object"`, while `type ConfigType = typeof config` (in a type position) gives the variable's type.
 
 ## Run a file
 
