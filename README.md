@@ -17,6 +17,10 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 
 - Part 6 (Async and Assertions): `Promise<T>`, typed `fetch`, type assertions, optional chaining
 
+## Up next
+
+- Part 7: mini project (inventory manager CLI)
+
 ## Key points (quick revision)
 
 - **`export {};`**: makes a file a module so its top-level names don't clash with other files.
