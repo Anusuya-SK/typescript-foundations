@@ -79,6 +79,30 @@ const main = async (): Promise<void> => {
   // You read the name tag: Anu.
 
   // Promise<User> is the ticket, User is the box, and await is the swap.
+
+  // ============================================================
+  // 6. Errors: a rejected Promise and try/catch
+  // ============================================================
+  const getUserOrFail = async (id: number): Promise<User> => {
+    if (id < 0) throw new Error("Invalid id"); // 2. shop refuses: burnt note
+    return { id, name: "Anu" }; // (only if the order is okay: box)
+  };
+
+  // try means "I'm ready for trouble", and catch is the tray that holds the burnt note safely so you can read it. Otherwise program crashes.
+  try {
+    // 1. "I'll try to order"
+    await getUserOrFail(-1); // 2. place the bad order, swap ticket
+    // const user = await getUserOrFail(5);
+    // console.log(user.name); // Anu
+  } catch (err) {
+    // 3. you catch the burnt note -- err is unknown in strict mode, so narrow it first
+    if (err instanceof Error) {
+      // 4. check it's a real shop note
+      console.log(err.message); // 5. read it: "Invalid id"
+    } else {
+      console.log("Unknown problem:", err); // just throw "oops" without "throw new Error", prints Unknown problem: oops
+    }
+  }
 };
 
 main();
