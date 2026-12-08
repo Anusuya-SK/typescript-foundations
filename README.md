@@ -91,6 +91,7 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - **`Promise<T>`**: a value that arrives later, with `T` as the result type. An `async` function always returns `Promise<...>`, and `await` unwraps it to `T`.
 - **Forgetting `await`**: you get a `Promise<number>`, not a `number`. TypeScript flags arithmetic on it, plain JavaScript gives `NaN`.
 - **`catch` variable is `unknown`**: narrow it with `instanceof Error` before using `err.message`.
+- **`Promise.all`**: waits for several promises and returns a tuple of results, `[number, User]`.
 
 ## Run a file
 

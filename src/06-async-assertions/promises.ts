@@ -32,11 +32,11 @@ const main = async (): Promise<void> => {
   console.log("waited"); // After 10ms -- nothing is handed to you. The bell only tells you "the waiting time is over." That's what Promise<void> means: no pizza, just the bell.
 
   // ***Order of events***
-  // ms: number is the shop asking "how long do you need?" ✅
-  // new Promise(...) is the shop promising to tell you when it's ready ✅
-  // resolve is the bell ✅
-  // await delay(...) is you standing at the shop waiting ✅
-  // console.log("waited") happens only after the bell rings ✅
+  // ms: number is the shop asking "how long do you need?"
+  // new Promise(...) is the shop promising to tell you when it's ready
+  // resolve is the bell
+  // await delay(...) is you standing at the shop waiting
+  // console.log("waited") happens only after the bell rings
 
   // ============================================================
   // 3. async function: the return type is Promise<T>
@@ -103,6 +103,42 @@ const main = async (): Promise<void> => {
       console.log("Unknown problem:", err); // just throw "oops" without "throw new Error", prints - Unknown problem: oops
     }
   }
+
+  // ============================================================
+  // 7. Promise.all: wait for several at once
+  // ============================================================
+  const [u1, u2] = await Promise.all([getUser(1), getUser(2)]);
+  console.log(u1.id, u2.id); // 1 2
+
+  const mixed = await Promise.all([getNumber(), getUser(3)]);
+  console.log(mixed); // [ 42, { id: 3, name: 'Anu' } ]
+
+  // ***Order of events***
+  // Order pizza #1 (getUser(1)), get ticket #1
+  // Order pizza #2 (getUser(2)), get ticket #2 (no waiting in between)
+  // Put both tickets in a list
+  // Promise.all turns them into one big ticket for a tray
+  // await: stand at the counter until both pizzas are ready
+  // Tray arrives: [pizza1, pizza2]
+  // Unpack: u1 gets pizza1, u2 gets pizza2
+  // Print 1 2
+
+  // ============================================================
+  // 8. The classic mistake: forgetting await
+  // ============================================================
+  const forgot = getNumber(); // Promise<number>
+  // console.log(forgot * 2);   // error:
+  console.log((await forgot) * 2); // 84
+
+  // ============================================================
+  // 9. Break it on purpose (note the error message beside each)
+  // ============================================================
+  // const bad1: number = getNumber();                  // error:
+  // const bad2 = getNumber() * 2;                      // error:
+  // const bad3: Promise<string> = getNumber();         // error:
+  // const bad4 = (await getUser(1)).email;             // error:
+  // const bad5 = getUserOrFail("1");                   // error:
+  // const bad6 = async (): number => 42;               // error:
 };
 
 main();
