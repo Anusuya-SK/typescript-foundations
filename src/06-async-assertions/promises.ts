@@ -100,7 +100,7 @@ const main = async (): Promise<void> => {
       // 4. check it's a real shop note
       console.log(err.message); // 5. read it: "Invalid id"
     } else {
-      console.log("Unknown problem:", err); // just throw "oops" without "throw new Error", prints Unknown problem: oops
+      console.log("Unknown problem:", err); // just throw "oops" without "throw new Error", prints - Unknown problem: oops
     }
   }
 };
