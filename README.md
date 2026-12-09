@@ -92,6 +92,9 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - **Forgetting `await`**: you get a `Promise<number>`, not a `number`. TypeScript flags arithmetic on it, plain JavaScript gives `NaN`.
 - **`catch` variable is `unknown`**: narrow it with `instanceof Error` before using `err.message`.
 - **`Promise.all`**: waits for several promises and returns a tuple of results, `[number, User]`.
+- **`fetch` and types**: `res.json()` returns `any`, so you add the type yourself. `fetch` doesn't throw on 404 or 500, so check `res.ok`.
+- **Assertion vs validation**: `as Todo` is an unchecked promise to the compiler. Validating an `unknown` value with a type guard (`x is Todo`) is a real runtime check.
+- **`fetchJson<T>(url): Promise<T>`**: a generic helper so each call states what it expects, `fetchJson<Todo[]>(url)`.
 
 ## Run a file
 

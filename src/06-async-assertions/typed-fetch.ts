@@ -112,6 +112,68 @@ const main = async (): Promise<void> => {
   // /users/1 is NOT a todo, but the type says it is.
   const wrong = await fetchJson<Todo>(`${BASE}/users/1`);
   console.log(wrong.title); // undefined (the type says string, the data disagrees)
+
+  // ============================================================
+  // 9. Safer: validate an unknown value with a type guard
+  // ============================================================
+
+  const isTodo = (x: unknown): x is Todo =>
+    typeof x === "object" &&
+    x !== null &&
+    "userId" in x &&
+    typeof x.userId === "number" &&
+    "id" in x &&
+    typeof x.id === "number" &&
+    "title" in x &&
+    typeof x.title === "string" &&
+    "completed" in x &&
+    typeof x.completed === "boolean";
+
+  console.log(isTodo(todo)); // true
+  console.log(isTodo({ id: "x" })); // false
+
+  const fetchTodoChecked = async (url: string): Promise<Todo> => {
+    const r = await fetch(url);
+    if (!r.ok) {
+      throw new Error(`HTTP ${r.status}`);
+    }
+    const data: unknown = await r.json();
+    if (!isTodo(data)) {
+      throw new Error("Unexpected response shape");
+    }
+    return data;
+  };
+
+  console.log((await fetchTodoChecked(`${BASE}/todos/1`)).title); // delectus aut autem
+
+  try {
+    await fetchTodoChecked(`${BASE}/users/1`);
+  } catch (err) {
+    if (err instanceof Error) {
+      console.log(err.message); // Unexpected response shape
+    } else {
+      console.log("Unkown error:", err);
+    }
+  }
+
+  // ***Order of events***
+  // You call fetchTodoChecked(url)
+  // fetch phones the shop and gives you a ticket
+  // First await: wait for the receipt
+  // Check r.ok. If bad, throw HTTP ... (the shop itself had a problem)
+  // await r.json() opens the sealed box (second await), contents unknown
+  // The inspector isTodo(data) checks every label
+  // Labels wrong? Throw Unexpected response shape (the shop answered, but sent the wrong pizza)
+  // Labels right? TypeScript narrows data to Todo, and you return it
+
+  // ============================================================
+  // 10. Break it on purpose (note the error message beside each)
+  // ============================================================
+  // const bad1 = todo.titel;                                    // error:
+  // const bad2 = await getTodo("1");                            // error:
+  // const bad3 = list.map((t) => t.title.toFixed(2));           // error:
+  // const bad4 = todo.completed.toUpperCase();                  // error:
+  // const bad5: Todo = await fetchJson<string>(`${BASE}/x`);    // error:
 };
 
 main();
