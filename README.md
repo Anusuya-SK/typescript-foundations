@@ -99,6 +99,12 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - **Optional chaining `?.`**: stops and gives `undefined` if something is `null` or `undefined`, so `a.address?.city` doesn't crash. It works on properties, `?.[0]` and `?.()`.
 - **`??` vs `||`**: `??` falls back only for `null` or `undefined`, `||` also replaces `0`, `""` and `false`.
 
+### Part 7: Mini Project
+
+Inventory Manager: a small program that tracks shop stock (items, quantity, category, price). Logic only, no UI, built in steps with one commit each.
+
+- **Types first**: `CATEGORIES` as a `const` array, `Category` derived from it, `Item` with an optional `price`, and `NewItem = Omit<Item, "id">`.
+
 ## Run a file
 
 ```bash
