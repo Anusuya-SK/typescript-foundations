@@ -12,14 +12,11 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - Part 3 (Unions and Narrowing): union and literal types, narrowing, `enum` vs union
 - Part 4 (Generics): generic functions, generic interfaces, constraints
 - Part 5 (Utility Types): `Partial`, `Pick`, `Omit`, `Record`, `ReturnType`, `keyof`, `typeof`
+- Part 6 (Async and Assertions): `Promise<T>`, typed `fetch`, type assertions, optional chaining
 
 ## Currently learning
 
-- Part 6 (Async and Assertions): `Promise<T>`, typed `fetch`, type assertions, optional chaining
-
-## Up next
-
-- Part 7: mini project - inventory manager CLI (command-line interface)
+- Part 7 (Mini Project): inventory manager with a `Repository<T>`, typed functions and an optional CLI
 
 ## Key points (quick revision)
 
