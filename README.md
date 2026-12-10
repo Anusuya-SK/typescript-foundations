@@ -25,6 +25,7 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 
 - **`export {};`**: makes a file a module so its top-level names don't clash with other files.
 - **Type parameter names** (`T`, `U`, `A`, `B`, `K`, `V`): just names for type placeholders. By convention `T` is the main type, `U` the next, `K` and `V` key and value. Any name works.
+- **JSON.parse() vs response.json()**: JSON.parse means "I hold the box, open it." response.json() means "wait for the box to arrive, then open it."
 
 ### Part 1: Basics
 
@@ -95,6 +96,11 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - **`fetch` and types**: `res.json()` returns `any`, so you add the type yourself. `fetch` doesn't throw on 404 or 500, so check `res.ok`.
 - **Assertion vs validation**: `as Todo` is an unchecked promise to the compiler. Validating an `unknown` value with a type guard (`x is Todo`) is a real runtime check.
 - **`fetchJson<T>(url): Promise<T>`**: a generic helper so each call states what it expects, `fetchJson<Todo[]>(url)`.
+- **any vs unknown Type**: any means "I won't look, don't bother me." unknown means "I don't know yet, make me look."
+- **Type assertion `as`**: tells the compiler to treat a value as a type. It's unchecked, so wrong data still compiles. `as unknown as T` forces it and makes the type lie.
+- **Non-null assertion `!`**: `names[1]!` says "this isn't undefined", unchecked, and crashes if you're wrong.
+- **Optional chaining `?.`**: stops and gives `undefined` if something is `null` or `undefined`, so `a.address?.city` doesn't crash. It works on properties, `?.[0]` and `?.()`.
+- **`??` vs `||`**: `??` falls back only for `null` or `undefined`, `||` also replaces `0`, `""` and `false`.
 
 ## Run a file
 

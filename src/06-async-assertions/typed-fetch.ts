@@ -116,7 +116,6 @@ const main = async (): Promise<void> => {
   // ============================================================
   // 9. Safer: validate an unknown value with a type guard
   // ============================================================
-
   const isTodo = (x: unknown): x is Todo =>
     typeof x === "object" &&
     x !== null &&
