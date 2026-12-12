@@ -10,6 +10,7 @@
 // ============================================================
 import { CATEGORIES } from "./types";
 import { Category, Item, NewItem } from "./types";
+import { createRepository } from "./repository";
 
 // ============================================================
 // STEP 1: using the types
@@ -33,6 +34,41 @@ const cat: Category = "food";
 console.log(cat); // food
 
 // ============================================================
+// STEP 2: using the repository
+// ============================================================
+const repo = createRepository<Item>();
+
+repo.add(pen);
+repo.add(apple);
+repo.add({ id: 3, ...draft }); // a NewItem plus an id is an Item
+
+console.log(repo.all().length); // 3
+console.log(repo.getById(2)); // { id: 2, name: 'Apple', qty: 3, category: 'food' }
+console.log(repo.getById(99)); // undefined
+
+console.log(repo.update(2, { qty: 20 })); // { id: 2, name: 'Apple', qty: 20, category: 'food' }
+console.log(repo.getById(2)?.qty); // 20
+console.log(repo.update(99, { qty: 1 })); // undefined (no item 99)
+console.log(repo.update(2, { id: 99, qty: 5 })); // { id: 2, name: 'Apple', qty: 5, category: 'food' } (id is protected)
+console.log(apple.qty); // 3 (the original object was not changed)
+
+console.log(repo.remove(1)); // true
+console.log(repo.remove(1)); // false (already removed)
+console.log(repo.all().map((i) => i.name)); // [ 'Apple', 'Cable' ]
+
+try {
+  repo.add(apple);
+} catch (err) {
+  if (err instanceof Error) {
+    console.log(err.message); // Item with id 2 already exists
+  }
+}
+
+const todos = createRepository<{ id: number; title: string }>();
+todos.add({ id: 1, title: "Learn TS" });
+console.log(todos.all()); // [ { id: 1, title: 'Learn TS' } ]
+
+// ============================================================
 // Break it on purpose
 // ============================================================
 // const bad1: Item = { id: 3, name: "Toy", qty: 1, category: "toys" }; // Type '"toys"' is not assignable to type '"tools" | "food" | "electronics"'.ts(2322)
@@ -40,3 +76,9 @@ console.log(cat); // food
 // const bad3: NewItem = { id: 9, name: "Hammer", qty: 1, category: "tools" }; // Object literal may only specify known properties, and 'id' does not exist in type 'NewItem'.ts(2353)
 // const bad4: Item = { id: 3, name: "Rope", qty: 2 }; // Property 'category' is missing in type '{ id: number; name: string; qty: number; }' but required in type 'Item'.ts(2741)
 // const bad5: Category = "Tools"; // Type '"Tools"' is not assignable to type '"tools" | "food" | "electronics"'. Did you mean '"tools"'?ts(2820)
+// const bad6 = createRepository<{ name: string }>(); // Property 'id' is missing in type '{ name: string; }' but required in type '{ id: number; }'.ts(2344)
+// const bad7 = repo.add({ id: 4, name: "Nut", qty: 1 }); //  Property 'category' is missing in type '{ id: number; name: string; qty: number; }' but required in type 'Item'.ts(2345)
+// const bad8 = repo.update(2, { qty: "5" }); // Type 'string' is not assignable to type 'number'.ts(2322)
+// const bad9 = repo.update(2, { color: "red" }); // Object literal may only specify known properties, and 'color' does not exist in type 'Partial<Item>'.ts(2353)
+// const bad10 = repo.getById(2).name; // Object is possibly 'undefined'.ts(2532)
+// const bad11: Item = repo.getById(2); // Type 'undefined' is not assignable to type 'Item'.ts(2322)
