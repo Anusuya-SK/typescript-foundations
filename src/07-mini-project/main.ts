@@ -11,6 +11,7 @@
 import { CATEGORIES } from "./types";
 import { Category, Item, NewItem } from "./types";
 import { createRepository } from "./repository";
+import { lowStock, totalValue, groupByCategory } from "./inventory";
 
 // ============================================================
 // STEP 1: using the types
@@ -69,6 +70,34 @@ todos.add({ id: 1, title: "Learn TS" });
 console.log(todos.all()); // [ { id: 1, title: 'Learn TS' } ]
 
 // ============================================================
+// STEP 3: using the inventory functions
+// A fresh list, so the numbers are easy to follow.
+// ============================================================
+const stock: Item[] = [
+  { id: 1, name: "Pen", qty: 10, category: "tools", price: 5 },
+  { id: 2, name: "Apple", qty: 3, category: "food" },
+  { id: 3, name: "Cable", qty: 7, category: "electronics", price: 120 },
+  { id: 4, name: "Hammer", qty: 2, category: "tools", price: 250 },
+];
+
+// lowStock: qty below the threshold
+console.log(lowStock(stock, 5).map((i) => i.name)); // [ 'Apple', 'Hammer' ]
+console.log(lowStock(stock, 1)); // []
+
+// totalValue: Pen 50 + Apple 0 (no price) + Cable 840 + Hammer 500
+console.log(totalValue(stock)); // 1390
+console.log(totalValue([])); // 0
+console.log(totalValue(repo.all())); // 840 (Apple has no price, Cable is 7 x 120)
+
+// groupByCategory: every category is a key, even an empty one
+const groups = groupByCategory(stock);
+console.log(groups.tools.map((i) => i.name)); // [ 'Pen', 'Hammer' ]
+console.log(groups.food.length); // 1
+console.log(groups.electronics[0]?.name); // Cable
+console.log(Object.keys(groups)); // [ 'tools', 'food', 'electronics' ]
+console.log(groupByCategory([])); // { tools: [], food: [], electronics: [] }
+
+// ============================================================
 // Break it on purpose
 // ============================================================
 // const bad1: Item = { id: 3, name: "Toy", qty: 1, category: "toys" }; // Type '"toys"' is not assignable to type '"tools" | "food" | "electronics"'.ts(2322)
@@ -82,3 +111,9 @@ console.log(todos.all()); // [ { id: 1, title: 'Learn TS' } ]
 // const bad9 = repo.update(2, { color: "red" }); // Object literal may only specify known properties, and 'color' does not exist in type 'Partial<Item>'.ts(2353)
 // const bad10 = repo.getById(2).name; // Object is possibly 'undefined'.ts(2532)
 // const bad11: Item = repo.getById(2); // Type 'undefined' is not assignable to type 'Item'.ts(2322)
+// const bad12 = lowStock(stock); // Expected 2 arguments, but got 1.ts(2554)
+// const bad13 = lowStock(stock, "5"); // Argument of type 'string' is not assignable to parameter of type 'number'.ts(2345)
+// const bad14 = totalValue(stock, 1); // Expected 1 arguments, but got 2.ts(2554)
+// const bad15: Record<Category, Item[]> = { tools: [], food: [] }; // Property 'electronics' is missing in type '{ tools: never[]; food: never[]; }' but required in type 'Record<"tools" | "food" | "electronics", Item[]>'.ts(2741)
+// const bad16 = groupByCategory(stock).toys; // Property 'toys' does not exist on type 'Record<"tools" | "food" | "electronics", Item[]>'.ts(2339)
+// const bad17: number = lowStock(stock, 5); // Type 'Item[]' is not assignable to type 'number'.ts(2322)
