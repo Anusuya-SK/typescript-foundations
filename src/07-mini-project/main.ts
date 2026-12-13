@@ -12,6 +12,8 @@ import { CATEGORIES } from "./types";
 import { Category, Item, NewItem } from "./types";
 import { createRepository } from "./repository";
 import { lowStock, totalValue, groupByCategory } from "./inventory";
+import { parseCommand } from "./parse-command";
+import type { Command, ParseResult } from "./parse-command";
 
 // ============================================================
 // STEP 1: using the types
@@ -98,6 +100,80 @@ console.log(Object.keys(groups)); // [ 'tools', 'food', 'electronics' ]
 console.log(groupByCategory([])); // { tools: [], food: [], electronics: [] }
 
 // ============================================================
+// STEP 4: parseCommand (validate unknown input)
+// ============================================================
+// show prints an object on ONE line (console.log wraps long objects)
+const show = (value: unknown): void =>
+  console.dir(value, { breakLength: Infinity }); // Node's way of printing an object, close to console.log. "breakLength: Infinity"-- Never wrap, keep it on one line
+
+// valid input gives { ok: true, command }
+show(
+  parseCommand({
+    kind: "add",
+    name: "Nut",
+    qty: 50,
+    category: "tools",
+    price: 2,
+  }),
+); // { ok: true, command: { kind: 'add', name: 'Nut', qty: 50, category: 'tools', price: 2 } }
+show(parseCommand({ kind: "add", name: "  Rope ", qty: 4, category: "tools" })); // { ok: true, command: { kind: 'add', name: 'Rope', qty: 4, category: 'tools' } }
+show(parseCommand({ kind: "list" })); // { ok: true, command: { kind: 'list' } }
+show(parseCommand({ kind: "low-stock", threshold: 5 })); // { ok: true, command: { kind: 'low-stock', threshold: 5 } }
+show(parseCommand({ kind: "remove", id: 2 })); // { ok: true, command: { kind: 'remove', id: 2 } }
+show(parseCommand({ kind: "total" })); // { ok: true, command: { kind: 'total' } }
+show(parseCommand(JSON.parse('{"kind":"list"}'))); // { ok: true, command: { kind: 'list' } } (JSON.parse gives any, which fits unknown)
+
+// invalid input gives { ok: false, error }
+show(parseCommand("add pen")); // { ok: false, error: 'Command must be an object' }
+show(parseCommand(null)); // { ok: false, error: 'Command must be an object' }
+show(parseCommand([1, 2])); // { ok: false, error: 'Command must be an object' }
+show(parseCommand({})); // { ok: false, error: 'Unknown command: undefined' }
+show(parseCommand({ kind: "sell" })); // { ok: false, error: 'Unknown command: "sell"' }
+show(parseCommand({ kind: "add", name: "Nut", qty: "50", category: "tools" })); // { ok: false, error: 'add needs qty (a whole number, 0 or more)' }
+show(parseCommand({ kind: "add", name: "Nut", qty: 5, category: "toys" })); // { ok: false, error: 'add needs a category: tools, food, electronics' }
+show(parseCommand({ kind: "add", name: " ", qty: 5, category: "tools" })); // { ok: false, error: 'add needs a name (a non-empty string)' }
+show(
+  parseCommand({
+    kind: "add",
+    name: "Nut",
+    qty: 5,
+    category: "tools",
+    price: -1,
+  }),
+); // { ok: false, error: 'price must be a number, 0 or more' }
+show(parseCommand({ kind: "low-stock" })); // { ok: false, error: 'low-stock needs threshold (a whole number, 0 or more)' }
+show(parseCommand({ kind: "remove", id: 1.5 })); // { ok: false, error: 'remove needs id (a whole number, 0 or more)' }
+
+// using the result: check ok first, then check kind
+const describeCommand = (input: unknown): string => {
+  const result: ParseResult = parseCommand(input);
+  if (!result.ok) {
+    return `Error: ${result.error}`; // result is the failure shape here
+  }
+  const command: Command = result.command; // result is the success shape here
+
+  switch (command.kind) {
+    case "add":
+      return `Add ${command.qty} x ${command.name}`;
+    case "list":
+      return "List all items";
+    case "low-stock":
+      return `Items below ${command.threshold}`;
+    case "remove":
+      return `Remove item ${command.id}`;
+    case "total":
+      return "Show total value";
+  }
+};
+
+console.log(
+  describeCommand({ kind: "add", name: "Nut", qty: 50, category: "tools" }),
+); // Add 50 x Nut
+console.log(describeCommand({ kind: "low-stock", threshold: 5 })); // Items below 5
+console.log(describeCommand({ kind: "remove", id: 2 })); // Remove item 2
+console.log(describeCommand({ kind: "sell" })); // Error: Unknown command: "sell"
+
+// ============================================================
 // Break it on purpose
 // ============================================================
 // const bad1: Item = { id: 3, name: "Toy", qty: 1, category: "toys" }; // Type '"toys"' is not assignable to type '"tools" | "food" | "electronics"'.ts(2322)
@@ -117,3 +193,9 @@ console.log(groupByCategory([])); // { tools: [], food: [], electronics: [] }
 // const bad15: Record<Category, Item[]> = { tools: [], food: [] }; // Property 'electronics' is missing in type '{ tools: never[]; food: never[]; }' but required in type 'Record<"tools" | "food" | "electronics", Item[]>'.ts(2741)
 // const bad16 = groupByCategory(stock).toys; // Property 'toys' does not exist on type 'Record<"tools" | "food" | "electronics", Item[]>'.ts(2339)
 // const bad17: number = lowStock(stock, 5); // Type 'Item[]' is not assignable to type 'number'.ts(2322)
+// const bad18 = parseCommand();                                               // Expected 1 arguments, but got 0.ts(2554)
+// const bad19 = parseCommand({ kind: "list" }).command;                       // Property 'command' does not exist on type '{ ok: false; error: string; }'.ts(2339)
+// const bad20: Command = { kind: "list", extra: 1 };                          // Object literal may only specify known properties, and 'extra' does not exist in type 'ListCommand'.ts(2353)
+// const bad21: Command = { kind: "add", name: "x" };                          // Type '{ kind: "add"; name: string; }' is missing the following properties from type 'AddCommand': qty, categoryts(2322)
+// const bad22 = (c: Command) => c.threshold;                                  // Property 'threshold' does not exist on type 'Command'.
+// const bad23: Command = { kind: "sell" };                                    // Type '"sell"' is not assignable to type '"add" | "list" | "low-stock" | "remove" | "total"'.ts(2322)
