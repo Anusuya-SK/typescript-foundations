@@ -14,6 +14,8 @@ import { createRepository } from "./repository";
 import { lowStock, totalValue, groupByCategory } from "./inventory";
 import { parseCommand } from "./parse-command";
 import type { Command, ParseResult } from "./parse-command";
+import { writeFile } from "node:fs/promises";
+import { loadItems, saveItems } from "./storage";
 
 // ============================================================
 // STEP 1: using the types
@@ -174,6 +176,56 @@ console.log(describeCommand({ kind: "remove", id: 2 })); // Remove item 2
 console.log(describeCommand({ kind: "sell" })); // Error: Unknown command: "sell"
 
 // ============================================================
+// STEP 5: save and load a JSON file
+// The files are written to a data/ folder (add "data" to .gitignore).
+// Everything async runs inside storageDemo().
+// ============================================================
+const FILE = "data/inventory.json";
+
+const storageDemo = async (): Promise<void> => {
+  // save the list, then load it back
+  await saveItems(FILE, stock);
+  const loaded = await loadItems(FILE);
+
+  console.log(loaded.length); // 4
+  console.log(loaded[1]?.name); // Apple
+  console.log(totalValue(loaded)); // 1390
+  console.log(JSON.stringify(loaded) === JSON.stringify(stock)); // true (nothing lost)
+
+  // a file that does not exist yet gives an empty list
+  console.log(await loadItems("data/does-not-exist.json")); // []
+
+  // a file with the wrong shape is rejected
+  await writeFile("data/bad-shape.json", '[{"id":"x"}]', "utf8");
+  try {
+    await loadItems("data/bad-shape.json");
+  } catch (err) {
+    if (err instanceof Error) {
+      console.log(err.message); // File data/bad-shape.json does not contain a list of items
+    }
+  }
+
+  // a file that is not valid JSON is rejected by JSON.parse
+  await writeFile("data/corrupt.json", "{oops", "utf8");
+  try {
+    await loadItems("data/corrupt.json");
+  } catch (err) {
+    console.log(err instanceof SyntaxError); // true
+  }
+
+  // use it with the repository: load, add, save
+  const repo2 = createRepository<Item>();
+  for (const item of await loadItems(FILE)) {
+    repo2.add(item);
+  }
+  repo2.add({ id: 5, name: "Cup", qty: 12, category: "food", price: 15 });
+  await saveItems(FILE, repo2.all());
+  console.log((await loadItems(FILE)).length); // 5
+};
+
+storageDemo();
+
+// ============================================================
 // Break it on purpose
 // ============================================================
 // const bad1: Item = { id: 3, name: "Toy", qty: 1, category: "toys" }; // Type '"toys"' is not assignable to type '"tools" | "food" | "electronics"'.ts(2322)
@@ -199,3 +251,8 @@ console.log(describeCommand({ kind: "sell" })); // Error: Unknown command: "sell
 // const bad21: Command = { kind: "add", name: "x" };                          // Type '{ kind: "add"; name: string; }' is missing the following properties from type 'AddCommand': qty, categoryts(2322)
 // const bad22 = (c: Command) => c.threshold;                                  // Property 'threshold' does not exist on type 'Command'.
 // const bad23: Command = { kind: "sell" };                                    // Type '"sell"' is not assignable to type '"add" | "list" | "low-stock" | "remove" | "total"'.ts(2322)
+// const bad24 = saveItems("x.json"); // Expected 2 arguments, but got 1.ts(2554)
+// const bad25: Item[] = loadItems(FILE); // Type 'Promise<Item[]>' is missing the following properties from type 'Item[]': length, pop, push, concat, and 29 more.ts(2740)
+// const bad26 = saveItems(FILE, [{ id: 1, name: "x" }]); // Type '{ id: number; name: string; }' is missing the following properties from type 'Item': qty, categoryts(2739)
+// const bad27: number = saveItems(FILE, stock); // Type 'Promise<void>' is not assignable to type 'number'.ts(2322)
+// const bad28 = loadItems(FILE).length; // Property 'length' does not exist on type 'Promise<Item[]>'.ts(2339)
