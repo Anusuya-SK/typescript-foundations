@@ -13,10 +13,7 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - Part 4 (Generics): generic functions, generic interfaces, constraints
 - Part 5 (Utility Types): `Partial`, `Pick`, `Omit`, `Record`, `ReturnType`, `keyof`, `typeof`
 - Part 6 (Async and Assertions): `Promise<T>`, typed `fetch`, type assertions, optional chaining
-
-## Currently learning
-
-- Part 7 (Mini Project): inventory manager with a `Repository<T>`, typed functions and an optional CLI
+- Part 7 (Mini Project): inventory manager with a `Repository<T>`, typed functions, input validation and JSON file storage.
 
 ## Key points (quick revision)
 
@@ -105,7 +102,7 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 
 ### Part 7: Mini Project
 
-Inventory Manager: a small program that tracks shop stock (items, quantity, category, price). Logic only, no UI, built in steps with one commit each.
+Inventory Manager: a small program that tracks shop stock (items, quantity, category, price). Logic only, no UI. "Inventory" means the stock a shop holds, and "Manager" means a program that handles it (add, find, update, remove).
 
 - **Types first**: `CATEGORIES` as a `const` array, `Category` derived from it, `Item` with an optional `price`, and `NewItem = Omit<Item, "id">`.
 - **Repository<T extends { id: number }>**: generic storage with `add`, `getById`, `update(id, Partial<T>)`, `remove` and `all`. The constraint guarantees every item has an `id`, and `createRepository<Item>()` fills in `T`.
