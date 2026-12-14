@@ -23,6 +23,10 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 - **`export {};`**: makes a file a module so its top-level names don't clash with other files.
 - **Type parameter names** (`T`, `U`, `A`, `B`, `K`, `V`): just names for type placeholders. By convention `T` is the main type, `U` the next, `K` and `V` key and value. Any name works.
 - **JSON.parse() vs response.json()**: JSON.parse means "I hold the box, open it." response.json() means "wait for the box to arrive, then open it."
+- **JSON.stringify() vs JSON.parse()**: JSON.stringify(value) turns a JavaScript value into text (a string). JSON.parse(text) turns text back into a JavaScript value.
+- **console.dir(value, options)**: Node's way of printing an object, close to console.log.
+- **BreakLength**: Never break the line, however long and keep it on one line. "breakLength: Infinity"
+- **Nested depth**: console.dir prints only 2 levels deep by default, so deep objects show [Object]. If you need more, add "depth: null"
 
 ### Part 1: Basics
 
@@ -104,6 +108,10 @@ Building solid TypeScript foundations: write typed code, read compiler errors, a
 Inventory Manager: a small program that tracks shop stock (items, quantity, category, price). Logic only, no UI, built in steps with one commit each.
 
 - **Types first**: `CATEGORIES` as a `const` array, `Category` derived from it, `Item` with an optional `price`, and `NewItem = Omit<Item, "id">`.
+- **Repository<T extends { id: number }>**: generic storage with `add`, `getById`, `update(id, Partial<T>)`, `remove` and `all`. The constraint guarantees every item has an `id`, and `createRepository<Item>()` fills in `T`.
+- **Inventory functions**: `lowStock(items, threshold)`, `totalValue(items)` (uses `price ?? 0`) and `groupByCategory(items): Record<Category, Item[]>`, which needs every category as a key.
+- **parseCommand(input: unknown): ParseResult**: validates untrusted input with type guards and returns `{ ok: true, command }` or `{ ok: false, error }`. `Command` is a discriminated union on `kind`, so a `switch` on it narrows each case.
+- **Saving and loading**: `saveItems` writes JSON, `loadItems` reads it into an `unknown` value and validates it with a type guard (`isItem`) instead of trusting `as Item[]`. A missing file gives `[]`, and a wrong shape throws an error.
 
 ## Run a file
 
