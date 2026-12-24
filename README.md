@@ -110,6 +110,43 @@ Inventory Manager: a small program that tracks shop stock (items, quantity, cate
 - **parseCommand(input: unknown): ParseResult**: validates untrusted input with type guards and returns `{ ok: true, command }` or `{ ok: false, error }`. `Command` is a discriminated union on `kind`, so a `switch` on it narrows each case.
 - **Saving and loading**: `saveItems` writes JSON, `loadItems` reads it into an `unknown` value and validates it with a type guard (`isItem`) instead of trusting `as Item[]`. A missing file gives `[]`, and a wrong shape throws an error.
 
+## Project layout
+
+```
+typescript-foundations/
+├── src/
+│   ├── 01-basics/                    types, primitives, tuples, any and unknown
+│   ├── 02-functions-objects/
+│   │   ├── functions.ts              typed parameters, return types, optional and default
+│   │   └── objects.ts                object types, optional and readonly fields
+│   │   ├── type-vs-interface.ts      when to use which
+│   ├── 03-unions-narrowing/
+│   │   ├── enum-vs-union.ts          enums or string unions
+│   │   └── narrowing.ts              typeof, instanceof, in, discriminated unions
+│   │   ├── unions-literals.ts        union and literal types
+│   ├── 04-generics/
+│   │   ├── generic-functions.ts      <T> in functions
+│   │   ├── generic-interfaces.ts     <T> in interfaces and types
+│   │   ├── constraints.ts            T extends ...
+│   ├── 05-utility-types/
+│   │   ├── utility-types.ts          Partial, Required, Pick, Omit, Record
+│   │   ├── keyof-typeof.ts           keyof and typeof
+│   ├── 06-async-assertions/
+│   │   ├── promises.ts               typing Promise and async functions
+│   │   ├── typed-fetch.ts            a typed fetch helper
+│   │   ├── assertions-optional-chaining.ts   as, !, ?. and ??
+│   └── 07-mini-project/              Inventory Manager
+│       ├── types.ts                  Item and command types
+│       ├── repository.ts             generic in-memory repository
+│       ├── inventory.ts              add, remove, update, list
+│       ├── parse-command.ts          turn text into a typed command
+│       ├── storage.ts                save and load as JSON
+│       └── main.ts                   runs the example
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
 ## Run a file
 
 ```bash
