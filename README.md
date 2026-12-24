@@ -24,7 +24,8 @@ Solid TypeScript foundations: write typed code, read compiler errors, and ship a
 - **BreakLength**: Never break the line, however long and keep it on one line. "breakLength: Infinity"
 - **Nested depth**: console.dir prints only 2 levels deep by default, so deep objects show [Object]. If you need more, add "depth: null"
 
-### Part 1: Basics
+<details>
+<summary>Part 1: Basics</summary>
 
 - **`tsc` vs `tsx`**: `tsc` type-checks, `tsx` only runs the file (it won't catch type errors).
 - **Strict mode**: `"strict": true` turns on all the strict checks, including `noImplicitAny` and `strictNullChecks`.
@@ -37,7 +38,10 @@ Solid TypeScript foundations: write typed code, read compiler errors, and ship a
 - **Narrowing**: checking a type with `typeof`/`in`/`instanceof`. Required for `unknown`, optional (and unsafe to skip) for `any`.
 - **Objects**: `any` lets you read any property unchecked (typos and missing fields crash at runtime), `unknown` needs `typeof` + `!== null` + `in` checks first.
 
-### Part 2: Functions and Objects
+</details>
+
+<details>
+<summary>Part 2: Functions and Objects</summary>
 
 - **Function types**: `(a: number, b: number): number`, types after each parameter and after `)` for the return.
 - **Optional vs default**: `title?: string` may be skipped (value is `string | undefined`), `greeting = "Hello"` falls back to a default. Rule: optional parameters must come after required ones
@@ -48,7 +52,10 @@ Solid TypeScript foundations: write typed code, read compiler errors, and ship a
 - **`type` vs `interface`**: both name an object shape. `interface` uses `extends` and merges when declared twice, `type` uses `&` and can also name unions like `string | number`.
 - **`extends` vs `&` with a conflicting property**: `interface Car extends Vehicle { price: string }` errors at the declaration. `type Car = Vehicle & { price: string }` gives no error, and `price` becomes `never`, so no value can be created. Use `extends` for object shapes to catch this early.
 
-### Part 3: Unions and Narrowing
+</details>
+
+<details>
+<summary>Part 3: Unions and Narrowing</summary>
 
 - **Union**: `string | number` means the value can be either. Narrow it before using type-specific methods.
 - **Literal types**: an exact value as a type, `"up" | "down"`. Combine them for a fixed set of options.
@@ -58,7 +65,10 @@ Solid TypeScript foundations: write typed code, read compiler errors, and ship a
 - **`enum` vs union**: an `enum` creates a real runtime object, a union of literals (`"a" | "b"`) is compile-time only and accepts plain strings. Prefer unions.
 - **`as const`**: keeps exact literal values (read-only). With `(typeof ARR)[number]` it turns an array into a union type. [number] means "the type of any item at a numeric index".
 
-### Part 4: Generics
+</details>
+
+<details>
+<summary>Part 4: Generics</summary>
 
 - Why it matters: generics power hooks (`useState<T>`) and API code (`Promise<T>`, `ApiResponse<T>`).
 - **Generic function**: `<T>` is a type placeholder filled in from the arguments, so one function works for any type and keeps the type (unlike `any`). Example: `const first = <T>(arr: T[]): T | undefined => arr[0];`
@@ -73,7 +83,10 @@ Solid TypeScript foundations: write typed code, read compiler errors, and ship a
 - **Return `T`, not the constraint**: `<T extends { id: number }>(items: T[]): T` keeps the full type, so extra properties like `name` stay available.
 - **`K extends keyof T`**: a key must exist on the object, e.g. `getProp(obj, "name")`
 
-### Part 5: Utility Types
+</details>
+
+<details>
+<summary>Part 5: Utility Types</summary>
 
 - **Utility types**: built-in generics that transform a type (compile-time only).
 - `Partial<T>` makes all properties optional, `Pick<T, K>` keeps some, `Omit<T, K>` removes some.
@@ -84,7 +97,10 @@ Solid TypeScript foundations: write typed code, read compiler errors, and ship a
 - **`typeof` (type position)**: the type of an existing variable, `type Config = typeof config`. `keyof typeof obj` gives an object variable's keys
 - **Two `typeof`s**: `typeof config` at runtime gives a string like `"object"`, while `type ConfigType = typeof config` (in a type position) gives the variable's type.
 
-### Part 6: Async and Assertions
+</details>
+
+<details>
+<summary>Part 6: Async and Assertions</summary>
 
 - **`Promise<T>`**: a value that arrives later, with `T` as the result type. An `async` function always returns `Promise<...>`, and `await` unwraps it to `T`.
 - **Forgetting `await`**: you get a `Promise<number>`, not a `number`. TypeScript flags arithmetic on it, plain JavaScript gives `NaN`.
@@ -99,7 +115,10 @@ Solid TypeScript foundations: write typed code, read compiler errors, and ship a
 - **Optional chaining `?.`**: stops and gives `undefined` if something is `null` or `undefined`, so `a.address?.city` doesn't crash. It works on properties, `?.[0]` and `?.()`.
 - **`??` vs `||`**: `??` falls back only for `null` or `undefined`, `||` also replaces `0`, `""` and `false`.
 
-### Part 7: Mini Project
+</details>
+
+<details>
+<summary>Part 7: Mini Project</summary>
 
 Inventory Manager: a small program that tracks shop stock (items, quantity, category, price). Logic only, no UI. "Inventory" means the stock a shop holds, and "Manager" means a program that handles it (add, find, update, remove).
 
@@ -108,6 +127,8 @@ Inventory Manager: a small program that tracks shop stock (items, quantity, cate
 - **Inventory functions**: `lowStock(items, threshold)`, `totalValue(items)` (uses `price ?? 0`) and `groupByCategory(items): Record<Category, Item[]>`, which needs every category as a key.
 - **parseCommand(input: unknown): ParseResult**: validates untrusted input with type guards and returns `{ ok: true, command }` or `{ ok: false, error }`. `Command` is a discriminated union on `kind`, so a `switch` on it narrows each case.
 - **Saving and loading**: `saveItems` writes JSON, `loadItems` reads it into an `unknown` value and validates it with a type guard (`isItem`) instead of trusting `as Item[]`. A missing file gives `[]`, and a wrong shape throws an error.
+
+</details>
 
 ## Project layout
 
