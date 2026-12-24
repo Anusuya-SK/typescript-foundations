@@ -1,6 +1,6 @@
 # typescript-foundations
 
-Building solid TypeScript foundations: write typed code, read compiler errors, and ship a small project.
+Solid TypeScript foundations: write typed code, read compiler errors, and ship a small project.
 
 ## Chapters
 
