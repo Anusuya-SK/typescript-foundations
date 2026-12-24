@@ -2,18 +2,17 @@
 
 Building solid TypeScript foundations: write typed code, read compiler errors, and ship a small project.
 
-## Covered so far
+## Chapters
 
-- Project setup with TypeScript, `tsx` and `@types/node`
-- `tsconfig.json` with strict mode
-- `.gitignore` and GitHub repo setup
-- Part 1 (Basics): `tsc` and strict mode, primitive types, arrays, tuples, `any` vs `unknown`
-- Part 2 (Functions and Objects): typed parameters, optional and default params, object types, `type` vs `interface`
-- Part 3 (Unions and Narrowing): union and literal types, narrowing, `enum` vs union
-- Part 4 (Generics): generic functions, generic interfaces, constraints
-- Part 5 (Utility Types): `Partial`, `Pick`, `Omit`, `Record`, `ReturnType`, `keyof`, `typeof`
-- Part 6 (Async and Assertions): `Promise<T>`, typed `fetch`, type assertions, optional chaining
-- Part 7 (Mini Project): inventory manager with a `Repository<T>`, typed functions, input validation and JSON file storage.
+| Part | Topic                 | What it covers                                                                                     |
+| ---- | --------------------- | -------------------------------------------------------------------------------------------------- |
+| 1    | Basics                | `tsc` and strict mode, primitive types, arrays, tuples, `any` vs `unknown`                         |
+| 2    | Functions and objects | typed parameters, optional and default params, object types, `type` vs `interface`                 |
+| 3    | Unions and narrowing  | union and literal types, narrowing, `enum` vs union                                                |
+| 4    | Generics              | generic functions and interfaces, constraints with `extends`                                       |
+| 5    | Utility types         | `Partial`, `Pick`, `Omit`, `Record`, `keyof`, `typeof`                                             |
+| 6    | Async and assertions  | `Promise<T>`, typed `fetch`, type assertions, optional chaining                                    |
+| 7    | Mini project          | inventory manager with a `Repository<T>`, typed functions, input validation and JSON file storage. |
 
 ## Key points (quick revision)
 
